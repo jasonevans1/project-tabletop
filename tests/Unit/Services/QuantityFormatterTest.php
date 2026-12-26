@@ -58,3 +58,57 @@ it('handles floating point imprecision near fraction boundaries', function () {
     expect(QuantityFormatter::format(0.2499999))->toBe('¼');
     expect(QuantityFormatter::format(0.7499999))->toBe('¾');
 });
+
+it('formats a fraction exactly at the tolerance above a whole number as a decimal', function () {
+    expect(QuantityFormatter::format(0.02))->toBe('0.02');
+});
+
+it('formats a value slightly above an eighth step as that fraction', function () {
+    expect(QuantityFormatter::format(0.51))->toBe('½');
+});
+
+it('parses quantity strings to floats', function (string $input, float $expected) {
+    expect(QuantityFormatter::parse($input))->toBe($expected);
+})->with([
+    'unicode fraction' => ['½', 0.5],
+    'whole number with unicode fraction' => ['1½', 1.5],
+    'text before a unicode fraction is ignored' => ['about ½', 0.5],
+    'ascii fraction' => ['3/4', 0.75],
+    'spaces around the slash' => ['1 / 2', 0.5],
+    'mixed number' => ['2 1/4', 2.25],
+    'non-numeric whole part counts as zero' => ['a 1/2', 0.5],
+    'non-numeric numerator in a mixed number counts as zero' => ['1 a/2', 1.0],
+    'non-numeric numerator counts as zero' => ['a/2', 0.0],
+    'decimal' => ['1.25', 1.25],
+    'trailing null byte is trimmed' => ["2\0", 2.0],
+]);
+
+it('returns null for input that is not a quantity', function (?string $input) {
+    expect(QuantityFormatter::parse($input))->toBeNull();
+})->with([
+    'null' => [null],
+    'empty string' => [''],
+    'whitespace only' => ['   '],
+    'words' => ['a pinch'],
+    'zero denominator' => ['1/0'],
+    'non-numeric denominator' => ['1/a'],
+]);
+
+it('converts every unicode fraction to its value', function (string $input, float $expected) {
+    expect(QuantityFormatter::parse($input))->toBe($expected);
+})->with([
+    ['⅛', 0.125],
+    ['¼', 0.25],
+    ['⅓', 1 / 3],
+    ['⅜', 0.375],
+    ['½', 0.5],
+    ['⅝', 0.625],
+    ['⅔', 2 / 3],
+    ['¾', 0.75],
+    ['⅞', 0.875],
+]);
+
+it('formats three eighths and five eighths as unicode fractions', function () {
+    expect(QuantityFormatter::format(0.375))->toBe('⅜');
+    expect(QuantityFormatter::format(0.625))->toBe('⅝');
+});
