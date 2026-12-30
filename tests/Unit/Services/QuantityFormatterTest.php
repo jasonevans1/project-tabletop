@@ -72,11 +72,10 @@ it('parses quantity strings to floats', function (string $input, float $expected
 })->with([
     'unicode fraction' => ['½', 0.5],
     'whole number with unicode fraction' => ['1½', 1.5],
-    'non-numeric text before a unicode fraction counts as zero' => ['about ½', 0.5],
+    'whole number and space before a unicode fraction' => ['1 ½', 1.5],
     'ascii fraction' => ['3/4', 0.75],
     'spaces around the slash' => ['1 / 2', 0.5],
     'mixed number' => ['2 1/4', 2.25],
-    'non-numeric whole part counts as zero' => ['a 1/2', 0.5],
     'decimal' => ['1.25', 1.25],
     'trailing null byte is trimmed' => ["2\0", 2.0],
 ]);
@@ -90,6 +89,14 @@ it('returns null for input that is not a quantity', function (?string $input) {
     'words' => ['a pinch'],
     'zero denominator' => ['1/0'],
     'non-numeric denominator' => ['1/a'],
+    'non-numeric numerator' => ['a/2'],
+    'missing numerator' => ['/2'],
+    'non-numeric numerator in a mixed number' => ['1 a/2'],
+    'non-numeric whole part' => ['a 1/2'],
+    'too many numbers before the slash' => ['1 2 1/2'],
+    'text after an ascii fraction' => ['1/2 cup'],
+    'text before a unicode fraction' => ['about ½'],
+    'text before a unicode mixed number' => ['about 1½'],
 ]);
 
 it('converts every unicode fraction to its value', function (string $input, float $expected) {

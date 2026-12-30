@@ -512,24 +512,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/app/Services/ItemAutoCompleteService.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Cannot access offset 0 on list\\<string\\>\\|false\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/app/Services/QuantityFormatter.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Cannot access offset 1 on list\\<string\\>\\|false\\.$#',
-	'identifier' => 'offsetAccess.nonOffsetAccessible',
-	'count' => 1,
-	'path' => __DIR__ . '/app/Services/QuantityFormatter.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Parameter \\#1 \\$value of function count expects array\\|Countable, list\\<string\\>\\|false given\\.$#',
-	'identifier' => 'argument.type',
-	'count' => 1,
-	'path' => __DIR__ . '/app/Services/QuantityFormatter.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method App\\\\Services\\\\RecipeImporter\\\\RecipeImportService\\:\\:extractStringValue\\(\\) has parameter \\$value with no value type specified in iterable type array\\.$#',
 	'identifier' => 'missingType.iterableValue',
 	'count' => 1,
