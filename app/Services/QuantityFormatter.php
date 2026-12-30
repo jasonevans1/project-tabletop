@@ -57,35 +57,36 @@ class QuantityFormatter
         // Check for unicode fraction characters (with optional whole number prefix)
         foreach (self::UNICODE_FRACTIONS as $char => $value) {
             if (str_contains($input, $char)) {
-                $prefix = str_replace($char, '', $input);
-                $whole = $prefix === '' ? 0.0 : (float) $prefix;
+                $prefix = trim(str_replace($char, '', $input));
 
-                return $whole + $value;
+                if ($prefix === '') {
+                    return $value;
+                }
+
+                return is_numeric($prefix) ? (float) $prefix + $value : null;
             }
         }
 
         // ASCII fraction: "1/2" or mixed "1 1/2"
         if (str_contains($input, '/')) {
             $parts = explode('/', $input, 2);
-            $denominator = (float) trim($parts[1]);
+            $denominator = trim($parts[1]);
+            $numeratorTokens = preg_split('/\s+/', trim($parts[0])) ?: [];
 
-            if ($denominator == 0) {
+            foreach ([$denominator, ...$numeratorTokens] as $token) {
+                if (! is_numeric($token)) {
+                    return null;
+                }
+            }
+
+            if ((float) $denominator === 0.0 || count($numeratorTokens) > 2) {
                 return null;
             }
 
-            $numeratorPart = trim($parts[0]);
-            $numeratorTokens = preg_split('/\s+/', $numeratorPart);
+            $numerator = (float) array_pop($numeratorTokens);
+            $whole = (float) ($numeratorTokens[0] ?? 0);
 
-            if (count($numeratorTokens) === 2) {
-                $whole = (float) $numeratorTokens[0];
-                $numerator = (float) $numeratorTokens[1];
-
-                return $whole + ($numerator / $denominator);
-            }
-
-            $numerator = (float) $numeratorPart;
-
-            return $numerator / $denominator;
+            return $whole + ($numerator / (float) $denominator);
         }
 
         // Plain numeric
