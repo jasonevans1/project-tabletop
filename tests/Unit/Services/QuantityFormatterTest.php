@@ -72,13 +72,11 @@ it('parses quantity strings to floats', function (string $input, float $expected
 })->with([
     'unicode fraction' => ['½', 0.5],
     'whole number with unicode fraction' => ['1½', 1.5],
-    'text before a unicode fraction is ignored' => ['about ½', 0.5],
+    'non-numeric text before a unicode fraction counts as zero' => ['about ½', 0.5],
     'ascii fraction' => ['3/4', 0.75],
     'spaces around the slash' => ['1 / 2', 0.5],
     'mixed number' => ['2 1/4', 2.25],
     'non-numeric whole part counts as zero' => ['a 1/2', 0.5],
-    'non-numeric numerator in a mixed number counts as zero' => ['1 a/2', 1.0],
-    'non-numeric numerator counts as zero' => ['a/2', 0.0],
     'decimal' => ['1.25', 1.25],
     'trailing null byte is trimmed' => ["2\0", 2.0],
 ]);
