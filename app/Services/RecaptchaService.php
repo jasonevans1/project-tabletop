@@ -4,11 +4,14 @@ declare(strict_types=1);
 
 namespace App\Services;
 
+use Illuminate\Http\Client\ConnectionException;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
-use ReCaptcha\ReCaptcha;
 
 class RecaptchaService
 {
+    private const SITE_VERIFY_URL = 'https://www.google.com/recaptcha/api/siteverify';
+
     public function verify(string $token, string $action = 'submit'): bool
     {
         // Skip in testing environment
@@ -27,14 +30,13 @@ class RecaptchaService
         }
 
         try {
-            $recaptcha = new ReCaptcha(config('recaptcha.api_secret_key'));
-            $response = $recaptcha->verify($token, request()->ip());
+            $result = $this->siteVerify($token);
 
-            if (! $response->isSuccess()) {
+            if ($result['success'] !== true) {
                 Log::warning('reCAPTCHA failed', [
                     'action' => $action,
                     'ip' => request()->ip(),
-                    'errors' => $response->getErrorCodes(),
+                    'errors' => $result['errors'],
                 ]);
 
                 return false;
@@ -42,7 +44,7 @@ class RecaptchaService
 
             // For v3, check score threshold
             if (config('recaptcha.version') === 'v3') {
-                $score = $response->getScore();
+                $score = $result['score'];
                 $threshold = config('recaptcha.score_threshold', 0.5);
 
                 Log::info('reCAPTCHA verified', [
@@ -66,5 +68,44 @@ class RecaptchaService
 
             return true; // Fail open for better UX
         }
+    }
+
+    /**
+     * Connection errors and non-200 responses count as a failed verification.
+     *
+     * @return array{success: bool, score: float|null, errors: array<mixed>}
+     */
+    private function siteVerify(string $token): array
+    {
+        $failure = fn (string $error): array => ['success' => false, 'score' => null, 'errors' => [$error]];
+
+        if ($token === '') {
+            return $failure('missing-input-response');
+        }
+
+        try {
+            $response = Http::asForm()
+                ->withoutRedirecting()
+                ->timeout(60)
+                ->post(self::SITE_VERIFY_URL, array_filter([
+                    'secret' => config('recaptcha.api_secret_key'),
+                    'response' => $token,
+                    'remoteip' => request()->ip(),
+                ]));
+        } catch (ConnectionException) {
+            return $failure('connection-failed');
+        }
+
+        if ($response->status() !== 200) {
+            return $failure('bad-response');
+        }
+
+        $score = $response->json('score');
+
+        return [
+            'success' => $response->json('success') === true,
+            'score' => is_numeric($score) ? (float) $score : null,
+            'errors' => (array) $response->json('error-codes', []),
+        ];
     }
 }
