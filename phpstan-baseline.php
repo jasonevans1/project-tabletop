@@ -458,48 +458,6 @@ $ignoreErrors[] = [
 	'path' => __DIR__ . '/app/Services/GroceryListGenerator.php',
 ];
 $ignoreErrors[] = [
-	'message' => '#^Method App\\\\Services\\\\IngredientAggregator\\:\\:aggregate\\(\\) has parameter \\$items with generic class Illuminate\\\\Support\\\\Collection but does not specify its types\\: TKey, TValue$#',
-	'identifier' => 'missingType.generics',
-	'count' => 1,
-	'path' => __DIR__ . '/app/Services/IngredientAggregator.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method App\\\\Services\\\\IngredientAggregator\\:\\:aggregate\\(\\) return type with generic class Illuminate\\\\Support\\\\Collection does not specify its types\\: TKey, TValue$#',
-	'identifier' => 'missingType.generics',
-	'count' => 1,
-	'path' => __DIR__ . '/app/Services/IngredientAggregator.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method App\\\\Services\\\\IngredientAggregator\\:\\:aggregateCompatibleItems\\(\\) has parameter \\$items with generic class Illuminate\\\\Support\\\\Collection but does not specify its types\\: TKey, TValue$#',
-	'identifier' => 'missingType.generics',
-	'count' => 1,
-	'path' => __DIR__ . '/app/Services/IngredientAggregator.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method App\\\\Services\\\\IngredientAggregator\\:\\:aggregateCompatibleItems\\(\\) return type has no value type specified in iterable type array\\.$#',
-	'identifier' => 'missingType.iterableValue',
-	'count' => 1,
-	'path' => __DIR__ . '/app/Services/IngredientAggregator.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method App\\\\Services\\\\IngredientAggregator\\:\\:aggregateGroup\\(\\) has parameter \\$group with generic class Illuminate\\\\Support\\\\Collection but does not specify its types\\: TKey, TValue$#',
-	'identifier' => 'missingType.generics',
-	'count' => 1,
-	'path' => __DIR__ . '/app/Services/IngredientAggregator.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method App\\\\Services\\\\IngredientAggregator\\:\\:aggregateGroup\\(\\) return type with generic class Illuminate\\\\Support\\\\Collection does not specify its types\\: TKey, TValue$#',
-	'identifier' => 'missingType.generics',
-	'count' => 1,
-	'path' => __DIR__ . '/app/Services/IngredientAggregator.php',
-];
-$ignoreErrors[] = [
-	'message' => '#^Method App\\\\Services\\\\IngredientAggregator\\:\\:mergeRecipeIds\\(\\) has parameter \\$items with generic class Illuminate\\\\Support\\\\Collection but does not specify its types\\: TKey, TValue$#',
-	'identifier' => 'missingType.generics',
-	'count' => 1,
-	'path' => __DIR__ . '/app/Services/IngredientAggregator.php',
-];
-$ignoreErrors[] = [
 	'message' => '#^Method App\\\\Services\\\\IngredientCategorizationService\\:\\:resolve\\(\\) should return App\\\\Enums\\\\IngredientCategory but returns string\\.$#',
 	'identifier' => 'return.type',
 	'count' => 2,
