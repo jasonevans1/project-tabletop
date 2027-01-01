@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Enums\IngredientCategory;
 use App\Enums\MeasurementUnit;
 use Illuminate\Support\Collection;
 use InvalidArgumentException;
@@ -15,8 +16,8 @@ class IngredientAggregator
     /**
      * Aggregate ingredients by combining identical items with compatible units
      *
-     * @param  Collection  $items  Collection of ingredient arrays with keys: name, quantity, unit, category
-     * @return Collection Aggregated collection with combined quantities
+     * @param  Collection<int, array<string, mixed>>  $items  Collection of ingredient arrays with keys: name, quantity, unit, category
+     * @return Collection<int, array{name: string, quantity: float|int|string|null, unit: MeasurementUnit|null, category: IngredientCategory, recipe_ids?: array<int, int>|null}> Aggregated collection with combined quantities
      */
     public function aggregate(Collection $items): Collection
     {
@@ -58,7 +59,8 @@ class IngredientAggregator
     /**
      * Collect all recipe_ids from a collection of items (filter nulls, deduplicate, re-index).
      *
-     * @return array<int>
+     * @param  Collection<int, array<string, mixed>>  $items
+     * @return array<int, int>
      */
     private function mergeRecipeIds(Collection $items): array
     {
@@ -72,6 +74,9 @@ class IngredientAggregator
 
     /**
      * Aggregate a group of items with the same ingredient name
+     *
+     * @param  Collection<int, array<string, mixed>>  $group
+     * @return Collection<int, array<string, mixed>>
      */
     private function aggregateGroup(Collection $group): Collection
     {
@@ -119,6 +124,9 @@ class IngredientAggregator
 
     /**
      * Aggregate items with compatible units
+     *
+     * @param  Collection<int, array<string, mixed>>  $items
+     * @return array<string, mixed>
      */
     private function aggregateCompatibleItems(Collection $items): array
     {
