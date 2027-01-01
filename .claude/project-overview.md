@@ -7,9 +7,10 @@ YesChef
 YesChef is a recipe management and meal planning web application. Users can import recipes, manage ingredients, plan meals, generate grocery lists, and share content with others.
 
 ## Tech Stack
-- Framework: Laravel 12
-- Language: PHP 8.3
-- Frontend: Livewire 3, Livewire Volt (single-file components), Livewire Flux 2 (free, UI components)
+- Framework: Laravel 13
+- Language: PHP 8.4
+- Frontend: Livewire 4 (class components with Blade views), Livewire Flux 2 (free, UI components)
+- Feature flags: Laravel Pennant (database store)
 - Authentication: Laravel Fortify (with 2FA support)
 - Styling: Tailwind CSS 4.x
 - Build Tool: Vite

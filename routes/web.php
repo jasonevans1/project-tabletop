@@ -28,9 +28,11 @@ use App\Livewire\Settings\Password;
 use App\Livewire\Settings\Profile;
 use App\Livewire\Settings\Sharing;
 use App\Livewire\Settings\TwoFactor;
+use App\Livewire\V2\Calendar;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 use Laravel\Fortify\Features;
+use Laravel\Pennant\Middleware\EnsureFeaturesAreActive;
 
 Route::get('/', function () {
     if (Auth::check()) {
@@ -43,6 +45,10 @@ Route::get('/', function () {
 Route::livewire('dashboard', Dashboard::class)
     ->middleware(['auth', 'verified'])
     ->name('dashboard');
+
+Route::middleware(['auth', EnsureFeaturesAreActive::using('v2')])->group(function () {
+    Route::livewire('v2', Calendar::class)->name('v2.calendar');
+});
 
 Route::middleware(['auth'])->group(function () {
     // Recipe Routes

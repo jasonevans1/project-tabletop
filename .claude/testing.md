@@ -111,6 +111,5 @@ The full suite (`php artisan test --parallel`) includes the scenarios and `tests
 - Create models via factories: `User::factory()->create()`
 - Check factory states before manually setting attributes
 - Use `Livewire::test(Component::class)` for Livewire components
-- Use `Volt::test('path.to.component')` for Volt components
 - Use `assertForbidden()`, `assertNotFound()` over `assertStatus(403)`
 - Import mocks: `use function Pest\Laravel\mock;`

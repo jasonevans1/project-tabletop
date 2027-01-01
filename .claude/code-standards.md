@@ -29,7 +29,7 @@ Always run `vendor/bin/pint --dirty` before finalizing changes.
 - Pass `--no-interaction` to Artisan commands
 - Use Eloquent / `Model::query()` — avoid raw `DB::` queries
 - Always eager-load to prevent N+1 queries
-- Use Form Request classes for validation (not inline in components)
+- Validate in the Livewire component (`#[Validate]` or `$this->validate()`)
 - Use named routes with `route()` for URL generation
 - Use `config('key')` never `env()` outside config files
 - Use queued jobs (`ShouldQueue`) for time-consuming operations
@@ -42,10 +42,10 @@ Always run `vendor/bin/pint --dirty` before finalizing changes.
 - Files: match class name
 - Test files: `PascalCaseTest.php`
 
-## Livewire / Volt
-- All new interactive pages use Livewire Volt (single-file components)
+## Livewire
+- New pages are class components in `app/Livewire/` with a matching Blade view (no Volt)
 - Livewire components must have a single root element
-- Use `wire:model.live` for real-time updates (deferred is default in v3)
+- Use `wire:model.live` for real-time updates (deferred is the default)
 - Use `wire:key` in all loops
 - Use `$this->dispatch()` (not `emit`)
 - Alpine.js is bundled with Livewire — do not import separately
@@ -63,4 +63,3 @@ Always run `vendor/bin/pint --dirty` before finalizing changes.
 - Run relevant tests: `php artisan test --filter=...`
 - No `env()` calls outside config files
 - No `DB::` raw queries
-- No inline validation (use Form Requests)

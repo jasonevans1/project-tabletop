@@ -4,12 +4,10 @@
 
 ```
 app/
-├── Actions/              # Single-purpose action classes (e.g., Logout)
-├── Console/Commands/     # Artisan commands (auto-registered)
 ├── Enums/                # PHP enums (e.g., MeasurementUnit)
 ├── Exceptions/           # Custom exception classes
 ├── Http/
-│   └── Requests/         # Form Request validation classes
+│   └── Controllers/      # Form-post and export endpoints
 ├── Jobs/                 # Queued jobs (ShouldQueue)
 ├── Listeners/            # Event listeners
 ├── Livewire/
@@ -34,7 +32,7 @@ resources/
     ├── components/
     │   └── layouts/      # App and auth layouts
     ├── flux/             # Flux UI customizations
-    └── livewire/         # Volt single-file components (mirrors Livewire class structure)
+    └── livewire/         # Livewire component views (mirrors app/Livewire)
 
 routes/
 ├── web.php               # Main app routes
@@ -63,17 +61,17 @@ database/
 ## Patterns Used
 
 ### Livewire-First
-All pages are full-page Livewire/Volt components registered directly as route handlers:
+All pages are full-page Livewire class components registered directly as route handlers:
 ```php
-Route::get('/recipes', RecipeIndex::class)->middleware('auth');
+Route::livewire('recipes', RecipesIndex::class)->name('recipes.index');
 ```
 No traditional controllers for page rendering.
 
-### Volt Single-File Components
-Interactive pages use Livewire Volt — PHP logic and Blade template co-located in one file under `resources/views/livewire/`.
+### Class Components
+Each component is a class in `app/Livewire/` with a Blade view at the matching path in `resources/views/livewire/`. The app has no Volt components; do not add any.
 
-### Form Requests
-All input validation uses dedicated Form Request classes in `app/Http/Requests/`. Never validate inline in Livewire components or controllers.
+### Validation
+Livewire components validate with `#[Validate]` attributes or `$this->validate()`. There are no Form Request classes.
 
 ### Service Classes
 Business logic that spans multiple models lives in `app/Services/`.

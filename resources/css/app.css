@@ -58,6 +58,19 @@ html:not(.dark) .theme-cobalt {
     --color-zinc-900: #0b1a3f;
 }
 
+/* v2 app: cobalt accent */
+.theme-v2 {
+    --color-accent: var(--color-cobalt-500);
+    --color-accent-content: var(--color-cobalt-500);
+    --color-accent-foreground: #ffffff;
+}
+
+.dark .theme-v2 {
+    --color-accent: var(--color-cobalt-200);
+    --color-accent-content: var(--color-cobalt-200);
+    --color-accent-foreground: var(--color-cobalt-900);
+}
+
 @layer theme {
     .dark {
         --color-accent: #2995de;

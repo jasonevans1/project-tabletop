@@ -69,6 +69,18 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Calendar Timezone
+    |--------------------------------------------------------------------------
+    |
+    | Decides which date counts as "today" on the v2 calendar. Dates are still
+    | stored and computed in the application timezone above.
+    |
+    */
+
+    'calendar_timezone' => env('CALENDAR_TIMEZONE', 'America/Chicago'),
+
+    /*
+    |--------------------------------------------------------------------------
     | Application Locale Configuration
     |--------------------------------------------------------------------------
     |
