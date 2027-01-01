@@ -129,6 +129,7 @@ class Show extends Component
     public function removeAssignment(MealAssignment $assignment): void
     {
         $this->authorize('update', $this->mealPlan);
+        abort_unless($assignment->meal_plan_id === $this->mealPlan->id, 404);
 
         $assignment->delete();
 
@@ -142,6 +143,7 @@ class Show extends Component
     public function openRecipeDrawer(MealAssignment $assignment): void
     {
         $this->authorize('view', $this->mealPlan);
+        abort_unless($assignment->meal_plan_id === $this->mealPlan->id, 404);
 
         // Eager load recipe and ingredients
         $assignment->load('recipe.recipeIngredients.ingredient');
@@ -203,7 +205,7 @@ class Show extends Component
         ];
 
         if ($this->editingNoteId) {
-            $note = MealPlanNote::find($this->editingNoteId);
+            $note = $this->mealPlan->mealPlanNotes()->find($this->editingNoteId);
             if ($note) {
                 $note->update($noteData);
                 session()->flash('success', 'Note updated successfully!');
@@ -223,6 +225,7 @@ class Show extends Component
     public function openNoteDrawer(MealPlanNote $note): void
     {
         $this->authorize('view', $this->mealPlan);
+        abort_unless($note->meal_plan_id === $this->mealPlan->id, 404);
 
         $this->selectedNoteId = $note->id;
         $this->showNoteDrawer = true;
@@ -237,6 +240,7 @@ class Show extends Component
     public function editNote(MealPlanNote $note): void
     {
         $this->authorize('update', $this->mealPlan);
+        abort_unless($note->meal_plan_id === $this->mealPlan->id, 404);
 
         $this->selectedDate = $note->date->format('Y-m-d');
         $this->selectedMealType = $note->meal_type->value;
@@ -253,12 +257,13 @@ class Show extends Component
             return null;
         }
 
-        return MealPlanNote::find($this->selectedNoteId);
+        return $this->mealPlan->mealPlanNotes()->find($this->selectedNoteId);
     }
 
     public function deleteNote(MealPlanNote $note): void
     {
         $this->authorize('update', $this->mealPlan);
+        abort_unless($note->meal_plan_id === $this->mealPlan->id, 404);
 
         $note->delete();
 
@@ -370,7 +375,8 @@ class Show extends Component
             return null;
         }
 
-        return MealAssignment::with('recipe.recipeIngredients.ingredient')
+        return $this->mealPlan->mealAssignments()
+            ->with('recipe.recipeIngredients.ingredient')
             ->find($this->selectedAssignmentId);
     }
 
