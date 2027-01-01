@@ -156,11 +156,11 @@ class GroceryListGenerator
         $freshIngredients = $this->collectIngredientsFromMealPlan($mealPlan, $groceryList->user_id);
         $aggregatedIngredients = $this->aggregateIngredients($freshIngredients);
 
-        // Delete unmodified generated items that are no longer in meal plan
+        // Force delete: a soft-deleted generated item means the user removed it, and is never re-added
         $existingItems->where('source_type', SourceType::GENERATED)
             ->whereNull('original_values')
             ->whereNull('deleted_at')
-            ->each->delete();
+            ->each->forceDelete();
 
         // Add new generated items (skip if user deleted or manually edited, or in excluded category)
         $sortOrder = $existingItems->max('sort_order') ?? 0;

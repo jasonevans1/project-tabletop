@@ -424,3 +424,44 @@ test('manual items are never removed during regeneration even when their categor
 
     expect($generatedDairyItem)->toBeNull();
 });
+
+test('generated items are still on the list after regenerating more than once', function () {
+    $generator = app(GroceryListGenerator::class);
+
+    foreach (range(1, 3) as $ignored) {
+        $generator->regenerate($this->groceryList->fresh());
+    }
+
+    expect($this->groceryList->groceryItems()->orderBy('name')->pluck('name')->all())->toBe(['Flour', 'Milk']);
+});
+
+test('an item the user deleted stays off the list after regenerating more than once', function () {
+    $this->groceryList->groceryItems()->where('name', 'Flour')->firstOrFail()->delete();
+
+    $generator = app(GroceryListGenerator::class);
+
+    foreach (range(1, 3) as $ignored) {
+        $generator->regenerate($this->groceryList->fresh());
+    }
+
+    expect($this->groceryList->groceryItems()->pluck('name')->all())->toBe(['Milk']);
+});
+
+test('an ingredient that leaves the meal plan and comes back returns to the list', function () {
+    $generator = app(GroceryListGenerator::class);
+    $flour = RecipeIngredient::where('ingredient_id', $this->ingredient2->id)->firstOrFail();
+
+    $flour->delete();
+    $generator->regenerate($this->groceryList->fresh());
+    expect($this->groceryList->groceryItems()->pluck('name')->all())->toBe(['Milk']);
+
+    RecipeIngredient::create([
+        'recipe_id' => $this->recipe1->id,
+        'ingredient_id' => $this->ingredient2->id,
+        'quantity' => 3.0,
+        'unit' => MeasurementUnit::CUP,
+    ]);
+    $generator->regenerate($this->groceryList->fresh());
+
+    expect($this->groceryList->groceryItems()->orderBy('name')->pluck('name')->all())->toBe(['Flour', 'Milk']);
+});
