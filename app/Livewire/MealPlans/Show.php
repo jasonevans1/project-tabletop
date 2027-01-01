@@ -93,6 +93,7 @@ class Show extends Component
     public function assignRecipe(Recipe $recipe): void
     {
         $this->authorize('update', $this->mealPlan);
+        $this->authorize('view', $recipe);
 
         // Validate serving multiplier only
         $this->validateOnly('servingMultiplier');

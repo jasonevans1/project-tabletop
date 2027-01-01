@@ -18,7 +18,7 @@ it('allows user to set serving_multiplier when assigning recipe', function () {
         'start_date' => '2025-10-14',
         'end_date' => '2025-10-20',
     ]);
-    $recipe = Recipe::factory()->create(['servings' => 4]);
+    $recipe = Recipe::factory()->for($user)->create(['servings' => 4]);
 
     $response = $this->actingAs($user)->post(route('meal-plans.assignments.store', $mealPlan), [
         'recipe_id' => $recipe->id,
@@ -43,7 +43,7 @@ it('uses default multiplier of 1.0 when not specified', function () {
         'start_date' => '2025-10-14',
         'end_date' => '2025-10-20',
     ]);
-    $recipe = Recipe::factory()->create(['servings' => 4]);
+    $recipe = Recipe::factory()->for($user)->create(['servings' => 4]);
 
     $response = $this->actingAs($user)->post(route('meal-plans.assignments.store', $mealPlan), [
         'recipe_id' => $recipe->id,
@@ -67,7 +67,7 @@ it('validates serving_multiplier range is between 0.25 and 10.0', function () {
         'start_date' => '2025-10-14',
         'end_date' => '2025-10-20',
     ]);
-    $recipe = Recipe::factory()->create(['servings' => 4]);
+    $recipe = Recipe::factory()->for($user)->create(['servings' => 4]);
 
     // Test below minimum
     $response = $this->actingAs($user)->post(route('meal-plans.assignments.store', $mealPlan), [
@@ -118,7 +118,7 @@ it('saves meal assignment with multiplier correctly', function () {
         'start_date' => '2025-10-14',
         'end_date' => '2025-10-20',
     ]);
-    $recipe = Recipe::factory()->create(['servings' => 4]);
+    $recipe = Recipe::factory()->for($user)->create(['servings' => 4]);
 
     $this->actingAs($user)->post(route('meal-plans.assignments.store', $mealPlan), [
         'recipe_id' => $recipe->id,

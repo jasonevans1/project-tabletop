@@ -15,7 +15,7 @@ it('allows user to assign recipe to meal slot', function () {
         'start_date' => '2025-10-14',
         'end_date' => '2025-10-20',
     ]);
-    $recipe = Recipe::factory()->create();
+    $recipe = Recipe::factory()->for($user)->create();
 
     $response = $this->actingAs($user)->post(route('meal-plans.assignments.store', $mealPlan), [
         'recipe_id' => $recipe->id,
@@ -41,7 +41,7 @@ it('saves meal assignment with all required fields', function () {
         'start_date' => '2025-10-14',
         'end_date' => '2025-10-20',
     ]);
-    $recipe = Recipe::factory()->create();
+    $recipe = Recipe::factory()->for($user)->create();
 
     $this->actingAs($user)->post(route('meal-plans.assignments.store', $mealPlan), [
         'recipe_id' => $recipe->id,
@@ -64,8 +64,8 @@ it('allows multiple recipes in same meal slot', function () {
         'start_date' => '2025-10-14',
         'end_date' => '2025-10-20',
     ]);
-    $recipe1 = Recipe::factory()->create();
-    $recipe2 = Recipe::factory()->create();
+    $recipe1 = Recipe::factory()->for($user)->create();
+    $recipe2 = Recipe::factory()->for($user)->create();
 
     // First assignment should succeed
     $this->actingAs($user)->post(route('meal-plans.assignments.store', $mealPlan), [
@@ -102,7 +102,7 @@ it('prevents assignment to date outside meal plan range', function () {
         'start_date' => '2025-10-14',
         'end_date' => '2025-10-20',
     ]);
-    $recipe = Recipe::factory()->create();
+    $recipe = Recipe::factory()->for($user)->create();
 
     // Try to assign before start date
     $response = $this->actingAs($user)->post(route('meal-plans.assignments.store', $mealPlan), [

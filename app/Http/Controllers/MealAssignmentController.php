@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\MealAssignment;
 use App\Models\MealPlan;
+use App\Models\Recipe;
 use Carbon\Carbon;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Http\Request;
@@ -27,6 +28,8 @@ class MealAssignmentController extends Controller
             'serving_multiplier' => 'nullable|numeric|min:0.25|max:10',
             'notes' => 'nullable|string|max:1000',
         ]);
+
+        $this->authorize('view', Recipe::findOrFail($validated['recipe_id']));
 
         // Validate date is within meal plan range
         $date = Carbon::parse($validated['date']);
@@ -68,6 +71,11 @@ class MealAssignmentController extends Controller
             'recipe_id' => 'required|exists:recipes,id',
             'notes' => 'nullable|string|max:1000',
         ]);
+
+        // A collaborator may edit a meal whose recipe they cannot open, but not swap in a recipe they cannot open
+        if ((int) $validated['recipe_id'] !== $assignment->recipe_id) {
+            $this->authorize('view', Recipe::findOrFail($validated['recipe_id']));
+        }
 
         $assignment->update($validated);
 
